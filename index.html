@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>دوري كرة القدم — كامل بالجدولة وتسجيل النتائج</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+</style>
+</head>
+<body>
+<div class="ball" aria-hidden="true"></div>
+
+<div class="container" id="page-main">
+  <div class="card header">
+    <h1> المارثون الرياضي لأبراشيه برج العرب والعامريه</h1>
+    <div class="row">
+      <button onclick="enterAudience()">أنا من الجمهور</button>
+      <button class="secondary" onclick="enterOrganizer()">أنا من المنظمين</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>دوري الراعي </h3>
+    <div class="muted">
+          إِنْ كَانَتْ تَسْلِيَةٌ مَا لِلْمَحَبَّةِ.
+    </div>
+  </div>
+</div>
+
+<!-- Login -->
+<div class="container hidden" id="page-login">
+  <div class="card header">
+    <h2>تسجيل دخول المنظم</h2>
+    <div class="row">
+      <input id="login-user" placeholder="user" />
+      <input id="login-pass" placeholder="pass" type="password" />
+      <button onclick="doLogin()">دخول</button>
+      <button class="ghost" onclick="goHome()">رجوع</button>
+    </div>
+    <div class="muted" style="width:100%;">الافتراضي: <b>admin</b> / <b>1234</b></div>
+  </div>
+</div>
+
+<!-- Audience -->
+<div class="container hidden" id="page-audience">
+  <div class="card header">
+    <h2>عرض جدول النتائج (للمشاهدين)</h2>
+    <div class="row">
+      <button class="ghost" onclick="goHome()">الصفحة الرئيسية</button>
+    </div>
+  </div>
+
+  <div id="audience-groups"></div>
+  <div id="audience-brackets"></div>
+</div>
+
+<!-- Organizer -->
+<div class="container hidden" id="page-org">
+  <div class="card header">
+    <h2>لوحة المنظم</h2>
+    <div class="row">
+      <button class="ghost" onclick="goHome()">خروج</button>
+      <button class="danger" onclick="resetAll()">مسح الجميع</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>1) تسجيل الفرق</h3>
+    <div class="row">
+      <input id="team-input" placeholder="اسم الفريق" />
+      <button onclick="addTeam()">إضافة الفريق</button>
+      <button class="secondary" onclick="runGroupsDraw()">🎲 قرعة وتقسيم المجموعات</button>
+    </div>
+    <div id="teams-list" class="row" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h3>2) المجموعات (الترتيب) + جدول المباريات (Schedule)</h3>
+    <div id="org-groups"></div>
+  </div>
+
+  <div class="card">
+    <h3>3) الأدوار الإقصائية</h3>
+    <div class="row" style="margin-bottom:8px">
+      <button onclick="createKnockoutFromGroups()">إنشاء الدور الثاني (من المتأهلين)</button>
+      <button class="secondary" onclick="advanceKnockout('R2','R3')">إنشاء الدور الثالث</button>
+      <button class="secondary" onclick="advanceKnockout('R3','SF')">إنشاء نصف النهائي</button>
+      <button class="secondary" onclick="advanceFinals()">النهائي + مباراة ثالث</button>
+    </div>
+    <div id="org-brackets"></div>
+  </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+<script src="./java.js"></script>
+</body>
+</html>
